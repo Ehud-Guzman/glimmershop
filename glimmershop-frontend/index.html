@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+    
+    <!-- Viewport & Basic Meta -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#3B82F6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1E293B" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="GlimmerShop - Premium E-commerce Experience. Discover curated products with exceptional quality, fast shipping, and outstanding customer service.">
+    <meta name="keywords" content="ecommerce, online shopping, premium products, fashion, electronics, home goods">
+    <meta name="author" content="GlimmerShop">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    
+    <!-- Title with optimal length -->
+    <title>GlimmerShop - Premium Online Store | Curated Products & Fast Shipping</title>
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="/src/main.jsx" as="script" />
+    <link rel="preload" href="/assets/logo.svg" as="image" type="image/svg+xml" />
+    
+    <!-- DNS Prefetch & Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://api.glimmershop.com">
+    <link rel="dns-prefetch" href="https://cdn.glimmershop.com">
+    
+    <!-- Font Preload -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    </noscript>
+    
+    <!-- Open Graph / Social Media Meta -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="GlimmerShop - Premium Online Store" />
+    <meta property="og:description" content="Discover curated products with exceptional quality, fast shipping, and outstanding customer service." />
+    <meta property="og:image" content="/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://glimmerink.netlify.app" />
+    <meta property="og:site_name" content="GlimmerShop" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GlimmerShop - Premium Online Store" />
+    <meta name="twitter:description" content="Discover curated products with exceptional quality, fast shipping, and outstanding customer service." />
+    <meta name="twitter:image" content="/assets/twitter-image.jpg" />
+    <meta name="twitter:site" content="@glimmershop" />
+    
+    <!-- Additional SEO Meta -->
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-title" content="GlimmerShop">
+    <meta name="application-name" content="GlimmerShop">
+    <link rel="canonical" href="https://glimmerink.netlify.app" />
+    
+    <!-- PWA & Mobile App Meta -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="mask-icon" href="/assets/safari-pinned-tab.svg" color="#3B82F6" />
+    
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "GlimmerShop",
+      "description": "Premium E-commerce Experience with curated products, exceptional quality, and outstanding customer service",
+      "url": "https://glimmerink.netlify.app",
+      "logo": "https://glimmerink.netlify.app/assets/logo.svg",
+      "email": "support@glimmershop.com",
+      "telephone": "+1-555-123-4567",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "123 Commerce Street",
+        "addressLocality": "New York",
+        "addressRegion": "NY",
+        "postalCode": "10001",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://www.facebook.com/glimmershop",
+        "https://www.instagram.com/glimmershop",
+        "https://twitter.com/glimmershop"
+      ],
+      "openingHours": "Mo-Fr 09:00-18:00",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+1-555-123-4567",
+        "contactType": "customer service",
+        "areaServed": "US",
+        "availableLanguage": "en"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "1250",
+        "bestRating": "5"
+      }
+    }
+    </script>
+
+    <!-- Additional WebSite Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "GlimmerShop",
+      "url": "https://glimmerink.netlify.app",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://glimmerink.netlify.app/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <!-- Performance & Security Headers (would be in server config, but noted here) -->
+    <!--
+      HTTP Headers to set on server:
+      X-Frame-Options: DENY
+      X-Content-Type-Options: nosniff
+      Strict-Transport-Security: max-age=31536000; includeSubDomains
+      Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:;
+    -->
+    
+    <!-- Fallback CSS for Critical Content -->
+    <style>
+      /* Critical CSS to prevent layout shift */
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background-color: #ffffff;
+        color: #1f2937;
+      }
+      
+      /* Dark mode support */
+      @media (prefers-color-scheme: dark) {
+        body {
+          background-color: #0f172a;
+          color: #f8fafc;
+        }
+      }
+      
+      /* Loading state */
+      #root:empty::before {
+        content: "";
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 40px;
+        height: 40px;
+        border: 4px solid #e5e7eb;
+        border-top: 4px solid #3b82f6;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      
+      @keyframes spin {
+        0% { transform: translate(-50%, -50%) rotate(0deg); }
+        100% { transform: translate(-50%, -50%) rotate(360deg); }
+      }
+    </style>
+  </head>
+  
+  <body class="antialiased">
+    <div id="root">
+      <!-- Loading fallback content for SEO and JS-disabled users -->
+      <noscript>
+        <div style="text-align: center; padding: 2rem; font-family: system-ui;">
+          <h1>GlimmerShop</h1>
+          <p>Please enable JavaScript to experience our online store.</p>
+          <p>Alternatively, you can contact us at <a href="mailto:support@glimmershop.com">support@glimmershop.com</a></p>
+        </div>
+      </noscript>
+    </div>
+    
+    <!-- Script with async/defer and error handling -->
+    <script type="module">
+      // Enhanced script loading with error handling
+      const script = document.createElement('script');
+      script.src = '/src/main.jsx';
+      script.type = 'module';
+      script.async = true;
+      
+      script.onerror = function() {
+        console.error('Failed to load the application script.');
+        // You could show a user-friendly error message here
+        const fallback = document.createElement('div');
+        fallback.innerHTML = `
+          <div style="text-align: center; padding: 2rem; font-family: system-ui;">
+            <h2>We're experiencing technical difficulties</h2>
+            <p>Please refresh the page or try again later.</p>
+            <button onclick="window.location.reload()" style="padding: 0.5rem 1rem; background: #3b82f6; color: white; border: none; border-radius: 0.375rem; cursor: pointer;">
+              Reload Page
+            </button>
+          </div>
+        `;
+        document.getElementById('root').appendChild(fallback);
+      };
+      
+      document.head.appendChild(script);
+    </script>
+    
+    <!-- Performance Monitoring -->
+    <script>
+      // Basic performance monitoring
+      window.addEventListener('load', function() {
+        // Report LCP (Largest Contentful Paint)
+        const observer = new PerformanceObserver((list) => {
+          const entries = list.getEntries();
+          const lastEntry = entries[entries.length - 1];
+          console.log('LCP:', lastEntry.renderTime || lastEntry.loadTime);
+        });
+        observer.observe({entryTypes: ['largest-contentful-paint']});
+        
+        // Report CLS (Cumulative Layout Shift)
+        let clsValue = 0;
+        new PerformanceObserver((list) => {
+          for (const entry of list.getEntries()) {
+            if (!entry.hadRecentInput) {
+              clsValue += entry.value;
+            }
+          }
+          console.log('CLS:', clsValue);
+        }).observe({entryTypes: ['layout-shift']});
+      });
+    </script>
+  </body>
+</html>

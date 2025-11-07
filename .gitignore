@@ -1,0 +1,8 @@
+# Frontend
+glimmershop-frontend/node_modules
+glimmershop-frontend/.env
+glimmershop-frontend/dist
+
+# Backend
+glimmershop-backend/node_modules
+glimmershop-backend/.env

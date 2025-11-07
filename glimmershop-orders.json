@@ -1,0 +1,117 @@
+{
+  "info": {
+    "_postman_id": "glimmershop-orders-ready",
+    "name": "Glimmershop Orders & Cart",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "BASE_URL", "value": "http://localhost:5000/api" },
+    { "key": "USER_TOKEN", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MDg4MzE1YTFkNjUxNzlkNmU3ZWRlNCIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc2MjMzMzcyMiwiZXhwIjoxNzYyMzM3MzIyfQ.rb5h1PJZn-qvXY2TlpbmngcChSWfLBuWOwmitZl_rFY" },
+    { "key": "ADMIN_TOKEN", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MDg4MzE1YTFkNjUxNzlkNmU3ZWRlNCIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc2MjMzMzcyMiwiZXhwIjoxNzYyMzM3MzIyfQ.rb5h1PJZn-qvXY2TlpbmngcChSWfLBuWOwmitZl_rFY" },
+    { "key": "PRODUCT_ID", "value": "690af2ea58a5b8ecbf8c38ab" },
+    { "key": "ORDER_ID", "value": "690aff830c0477988edafc28" }
+  ],
+  "item": [
+    {
+      "name": "Cart: Get Cart",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{USER_TOKEN}}" }
+        ],
+        "url": { "raw": "{{BASE_URL}}/cart", "host": ["{{BASE_URL}}"], "path": ["cart"] }
+      }
+    },
+    {
+      "name": "Cart: Add Item",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{USER_TOKEN}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": \"{{PRODUCT_ID}}\",\n  \"quantity\": 3\n}"
+        },
+        "url": { "raw": "{{BASE_URL}}/cart/additem", "host": ["{{BASE_URL}}"], "path": ["cart","additem"] }
+      }
+    },
+    {
+      "name": "Cart: Update Quantity",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{USER_TOKEN}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"quantity\": 5\n}" },
+        "url": { "raw": "{{BASE_URL}}/cart/update/{{PRODUCT_ID}}", "host": ["{{BASE_URL}}"], "path": ["cart","update","{{PRODUCT_ID}}"] }
+      }
+    },
+    {
+      "name": "Cart: Remove Item",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{USER_TOKEN}}" }],
+        "url": { "raw": "{{BASE_URL}}/cart/remove/{{PRODUCT_ID}}", "host": ["{{BASE_URL}}"], "path": ["cart","remove","{{PRODUCT_ID}}"] }
+      }
+    },
+    {
+      "name": "Cart: Clear Cart",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{USER_TOKEN}}" }],
+        "url": { "raw": "{{BASE_URL}}/cart/clear", "host": ["{{BASE_URL}}"], "path": ["cart","clear"] }
+      }
+    },
+    {
+      "name": "Orders: Create Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{USER_TOKEN}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"paymentMethod\": \"cash\"\n}" },
+        "url": { "raw": "{{BASE_URL}}/orders", "host": ["{{BASE_URL}}"], "path": ["orders"] }
+      }
+    },
+    {
+      "name": "Orders: Get User Orders",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{USER_TOKEN}}" }],
+        "url": { "raw": "{{BASE_URL}}/orders", "host": ["{{BASE_URL}}"], "path": ["orders"] }
+      }
+    },
+    {
+      "name": "Orders: Get Single Order",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{USER_TOKEN}}" }],
+        "url": { "raw": "{{BASE_URL}}/orders/{{ORDER_ID}}", "host": ["{{BASE_URL}}"], "path": ["orders","{{ORDER_ID}}"] }
+      }
+    },
+    {
+      "name": "Orders: Get All Orders (Admin)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{ADMIN_TOKEN}}" }],
+        "url": { "raw": "{{BASE_URL}}/orders/admin/all", "host": ["{{BASE_URL}}"], "path": ["orders","admin","all"] }
+      }
+    },
+    {
+      "name": "Orders: Update Order Status (Admin)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{ADMIN_TOKEN}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"shipped\"\n}" },
+        "url": { "raw": "{{BASE_URL}}/orders/{{ORDER_ID}}/status", "host": ["{{BASE_URL}}"], "path": ["orders","{{ORDER_ID}}","status"] }
+      }
+    }
+  ]
+}

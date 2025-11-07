@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f9fafb;
+}
+
+/* Premium Utility Classes */
+.btn-primary {
+  @apply transition-all duration-200 font-semibold py-3 px-6 rounded-lg bg-primary-500 hover:bg-primary-600 text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transform hover:scale-105 active:scale-95;
+}
+
+.btn-secondary {
+  @apply transition-all duration-200 font-semibold py-3 px-6 rounded-lg border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50 hover:border-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+}
+
+.btn-accent {
+  @apply transition-all duration-200 font-semibold py-3 px-6 rounded-lg bg-accent-500 hover:bg-accent-600 text-white focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2 transform hover:scale-105 active:scale-95;
+}
+
+.card-hover {
+  @apply transition-all duration-300 hover:shadow-medium hover:-translate-y-1;
+}
+
+.section-padding {
+  @apply py-12 px-4 sm:px-6 lg:px-8;
+}
+
+.container-custom {
+  @apply max-w-7xl mx-auto;
+}
+
+/* Loading animations */
+.loading-spinner {
+  @apply inline-block w-6 h-6 border-2 border-primary-200 border-t-primary-500 rounded-full animate-spin;
+}
+
+.skeleton {
+  @apply animate-pulse bg-neutral-200 rounded;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-neutral-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-neutral-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-neutral-400;
+}
+
+/* Focus styles for accessibility */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+}
+
+/* Product card animations */
+.product-card {
+  @apply transition-all duration-300 ease-in-out;
+}
+
+.product-card:hover .product-image {
+  @apply transform scale-105;
+}
+
+/* Price styling */
+.price-current {
+  @apply text-xl font-bold text-primary-600;
+}
+
+.price-original {
+  @apply text-lg text-neutral-500 line-through;
+}
+
+.price-discount {
+  @apply text-sm font-semibold text-accent-600 bg-accent-50 px-2 py-1 rounded;
+}
+
+/* Badge styles */
+.badge-new {
+  @apply bg-primary-500 text-white px-2 py-1 text-xs font-semibold rounded;
+}
+
+.badge-sale {
+  @apply bg-accent-500 text-white px-2 py-1 text-xs font-semibold rounded;
+}
+
+.badge-popular {
+  @apply bg-green-500 text-white px-2 py-1 text-xs font-semibold rounded;
+}
+
+/* Form styles */
+.form-input {
+  @apply w-full px-4 py-3 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors duration-200;
+}
+
+.form-label {
+  @apply block text-sm font-medium text-neutral-700 mb-2;
+}
+
+/* Navigation styles */
+.nav-link {
+  @apply text-neutral-700 hover:text-primary-500 transition-colors duration-200 font-medium;
+}
+
+.nav-link.active {
+  @apply text-primary-500 border-b-2 border-primary-500;
+}
+
+/* Mobile-first responsive design */
+@media (max-width: 640px) {
+  .product-grid {
+    @apply grid-cols-2 gap-4;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .product-grid {
+    @apply grid-cols-3 gap-6;
+  }
+}
+
+@media (min-width: 1025px) {
+  .product-grid {
+    @apply grid-cols-4 gap-8;
+  }
+}
+
+/* Dark mode support */
+.dark {
+  @apply bg-neutral-900 text-white;
+}
+
+.dark .card-hover {
+  @apply hover:shadow-lg hover:shadow-neutral-800;
+}
+
+/* Smooth page transitions */
+.page-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms, transform 300ms;
+}
+
+.page-exit {
+  opacity: 1;
+}
+
+.page-exit-active {
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 300ms, transform 300ms;
+}
