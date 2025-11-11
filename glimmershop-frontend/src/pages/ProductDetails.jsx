@@ -2,9 +2,9 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Star, ShoppingCart } from "lucide-react";
-import { useCart } from "../../context/CartContext";
-import { formatCurrency } from "../../utils";
-import Button from "../../components/common/Button";
+import { useCart } from "../context/CartContext";
+import { formatCurrency } from "../utils/helpers";
+import Button from "../components/common/Button";
 
 const ProductDetails = () => {
   const { id } = useParams();

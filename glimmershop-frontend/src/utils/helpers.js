@@ -13,12 +13,12 @@ export const debounce = (func, wait) => {
   };
 };
 
-// Format currency
+// Format currency in Kenyan Shillings (KES)
 export const formatCurrency = (amount) => {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-  }).format(amount);
+  return `KSh ${Number(amount).toLocaleString('en-KE', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
 };
 
 // Truncate text

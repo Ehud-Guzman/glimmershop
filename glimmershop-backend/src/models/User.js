@@ -24,18 +24,35 @@ const userSchema = new mongoose.Schema(
       enum: ["user", "admin"],
       default: "user",
     },
-
     isDeleted: {
-  type: Boolean,
-  default: false,
-},
-
-refreshToken: {
-  type: String,
-  default: null,
-},
-
-
+      type: Boolean,
+      default: false,
+    },
+    refreshToken: {
+      type: String,
+      default: null,
+    },
+    // Add notification settings here
+    notificationSettings: {
+      email: {
+        orders: { type: Boolean, default: true },
+        promotions: { type: Boolean, default: true },
+        security: { type: Boolean, default: true },
+        productUpdates: { type: Boolean, default: false }
+      },
+      push: {
+        orders: { type: Boolean, default: true },
+        promotions: { type: Boolean, default: false },
+        security: { type: Boolean, default: true },
+        productUpdates: { type: Boolean, default: true }
+      },
+      sms: {
+        orders: { type: Boolean, default: false },
+        promotions: { type: Boolean, default: false },
+        security: { type: Boolean, default: true },
+        productUpdates: { type: Boolean, default: false }
+      }
+    }
   },
   { timestamps: true }
 );

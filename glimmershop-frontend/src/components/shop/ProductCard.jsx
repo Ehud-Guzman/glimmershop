@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Star, ShoppingCart } from 'lucide-react'
 import { useCart } from '../../context/CartContext'
-import { formatCurrency } from '../../utils'
+import { formatCurrency } from '../../utils/helpers'
 import Button from '../common/Button'
 
 const ProductCard = ({ product }) => {

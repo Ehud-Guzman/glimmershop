@@ -7,26 +7,28 @@ const FormInput = ({
   name,
   value,
   onChange,
-  placeholder,
+  placeholder = "",
   icon: Icon,
-  showToggle,
-  isPasswordVisible,
+  showToggle = false,
+  isPasswordVisible = false,
   onToggle,
   error
 }) => {
   return (
     <div>
-      <label htmlFor={name} className="form-label">{label}</label>
+      <label htmlFor={name} className="form-label mb-1 block text-sm font-medium text-neutral-700 dark:text-neutral-300">{label}</label>
       <div className="relative">
-        {Icon && <Icon className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-400 w-5 h-5" />}
+        {Icon && (
+          <Icon className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-400 w-5 h-5" />
+        )}
         <input
           type={type}
           id={name}
           name={name}
           value={value}
           onChange={onChange}
-          className={`form-input pl-10 pr-${showToggle ? '10' : '3'} ${error ? 'border-red-500' : ''}`}
           placeholder={placeholder}
+          className={`form-input w-full rounded-lg border px-3 py-2 pl-10 pr-${showToggle ? '10' : '3'} focus:ring-primary-500 focus:border-primary-500 dark:bg-neutral-700 dark:border-neutral-600 dark:text-white ${error ? 'border-red-500' : 'border-neutral-300'}`}
         />
         {showToggle && (
           <button

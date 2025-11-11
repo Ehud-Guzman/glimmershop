@@ -147,3 +147,19 @@ export const logoutUser = async (req, res) => {
     res.status(500).json({ success: false, message: "Server error" });
   }
 };
+
+
+// ---------------------------
+// ✅ Verify User (for frontend auth check)
+// ---------------------------
+export const verifyUser = async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id).select("-password -refreshToken");
+    if (!user) return res.status(404).json({ success: false, message: "User not found" });
+
+    res.status(200).json({ success: true, user });
+  } catch (error) {
+    console.error("❌ verifyUser:", error.message);
+    res.status(500).json({ success: false, message: "Server error" });
+  }
+};

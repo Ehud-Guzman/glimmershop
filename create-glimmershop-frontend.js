@@ -396,7 +396,7 @@ write(
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="GlimmerShop - Premium E-commerce Experience. Discover curated products with exceptional quality and service.">
     <title>GlimmerShop - Premium E-commerce</title>
@@ -413,7 +413,7 @@ write(
       "name": "GlimmerShop",
       "description": "Premium E-commerce Experience",
       "url": "https://glimmershop.com",
-      "logo": "https://glimmershop.com/assets/logo.svg",
+      "logo": "https://glimmershop.com/assets/logo.png",
       "sameAs": []
     }
     </script>

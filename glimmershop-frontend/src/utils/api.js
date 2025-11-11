@@ -43,4 +43,13 @@ export const placeOrder = async (orderData, token) => {
   return res.data;
 };
 
+// 💳 --- ORDERS ---
+export const fetchOrders = async (token) => {
+  const res = await API.get("/orders", {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  return res.data.orders || [];
+};
+
+
 export default API;

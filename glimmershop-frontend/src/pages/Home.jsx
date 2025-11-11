@@ -82,7 +82,7 @@ const Home = () => {
           >
             <div className="bg-white/10 backdrop-blur-md rounded-3xl overflow-hidden p-4">
               <img
-                src="/assets/hero-product.jpg"
+                src="/assets/man-using-laptop-table_1048944-12920090.jpg"
                 alt="Premium Products"
                 className="w-full h-auto rounded-2xl object-cover"
               />
@@ -190,16 +190,17 @@ const Home = () => {
             <p className="text-center text-neutral-500">Loading...</p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8">
-              {newArrivals.map((product, i) => (
-                <motion.div
-                  key={product._id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.1 }}
-                >
-                  <ProductCard product={product} />
-                </motion.div>
-              ))}
+           {newArrivals.map((product, i) => (
+  <motion.div
+    key={`${product._id}-${i}`}
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    transition={{ delay: i * 0.1 }}
+  >
+    <ProductCard product={product} />
+  </motion.div>
+))}
+
             </div>
           )}
         </div>

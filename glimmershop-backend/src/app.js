@@ -16,9 +16,12 @@ import productRoutes from "./routes/productRoutes.js";
 import cartRoutes from "./routes/cart.js";
 import orderRoutes from "./routes/orders.js";
 import testEmailRoutes from "./routes/testEmail.js";
-
+import categoriesRoutes from './routes/categories.js';
 // ✅ Middleware
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
+
+
+import notificationRoutes from './routes/notifications.js';
 
 const app = express();
 
@@ -66,6 +69,8 @@ app.use("/api/products", productRoutes);
 app.use("/api/cart", cartRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api", testEmailRoutes);
+app.use('/api/categories', categoriesRoutes);
+app.use('/api/notifications', notificationRoutes);
 
 // ---------------------------
 // ⚠️ Error Handling

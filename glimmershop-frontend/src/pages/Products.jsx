@@ -17,7 +17,11 @@ const Products = () => {
       try {
         setLoading(true);
         const res = await api.get("/products");
-        setProducts(res.data.products || []);
+        const productsWithId = (res.data.products || []).map((p, i) => ({
+          ...p,
+          id: p._id || p.id || `product-${i}`, // ✅ stable unique id
+        }));
+        setProducts(productsWithId);
       } catch (error) {
         console.error("❌ Error fetching products:", error);
       } finally {
@@ -176,7 +180,7 @@ const Products = () => {
               >
                 {[...Array(8)].map((_, i) => (
                   <div
-                    key={i}
+                    key={`skeleton-${i}`}
                     className="animate-pulse bg-neutral-200 dark:bg-neutral-800 rounded-xl h-64 w-full max-w-sm"
                   ></div>
                 ))}
@@ -195,18 +199,16 @@ const Products = () => {
                   show: { opacity: 1, transition: { staggerChildren: 0.1 } },
                 }}
               >
-{filteredProducts.map((product, index) => (
-  <motion.div
-    key={product._id || product.id || `product-${index}`} // ✅ fallback for missing or inconsistent keys
-    initial={{ opacity: 0, y: 20 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.3 }}
-  >
-    <ProductCard product={product} />
-  </motion.div>
-))}
-
-
+                {filteredProducts.map((product) => (
+                  <motion.div
+                    key={product.id} // ✅ stable unique key
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <ProductCard product={product} />
+                  </motion.div>
+                ))}
               </motion.div>
             ) : (
               <div className="text-center py-12">

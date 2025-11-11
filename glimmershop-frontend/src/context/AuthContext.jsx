@@ -1,128 +1,140 @@
-import React, { createContext, useContext, useState, useEffect } from 'react'
+// src/context/AuthContext.jsx
+import React, { createContext, useContext, useState, useEffect } from "react";
+import axios from "axios";
 
-const AuthContext = createContext()
+const API_URL = "http://localhost:5000/api/auth"; // adjust to your backend
+
+const AuthContext = createContext();
 
 export const useAuth = () => {
-  const context = useContext(AuthContext)
-  if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider')
-  }
-  return context
-}
+  const context = useContext(AuthContext);
+  if (!context) throw new Error("useAuth must be used within an AuthProvider");
+  return context;
+};
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null)
-  const [token, setToken] = useState(localStorage.getItem('glimmershop_token'))
-  const [loading, setLoading] = useState(true)
+  const [user, setUser] = useState(null);
+  const [token, setToken] = useState(
+    localStorage.getItem("glimmershop_token") || sessionStorage.getItem("glimmershop_token")
+  );
+  const [loading, setLoading] = useState(true);
 
+  // 🔹 Verify token whenever it changes
   useEffect(() => {
-    // Check if user is logged in on app start
-    if (token) {
-      // Verify token with backend
-      verifyToken()
-    } else {
-      setLoading(false)
-    }
-  }, [])
+    if (token) verifyToken(token);
+    else setLoading(false);
+  }, [token]);
 
-  const verifyToken = async () => {
-    try {
-      // This would be an API call to verify the token
-      // const response = await api.get('/auth/verify')
-      // setUser(response.data.user)
-      
-      // For now, we'll simulate a successful verification
-      setTimeout(() => {
-        setUser({ id: 1, name: 'Demo User', email: 'demo@glimmershop.com' })
-        setLoading(false)
-      }, 1000)
-    } catch (error) {
-      logout()
-    }
-  }
-
-  const login = async (credentials) => {
-    try {
-      setLoading(true)
-      // This would be an API call to login
-      // const response = await api.post('/auth/login', credentials)
-      // const { user, token } = response.data
-      
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1500))
-      
-      const mockUser = { 
-        id: 1, 
-        name: credentials.email.split('@')[0],
-        email: credentials.email 
-      }
-      const mockToken = 'mock_jwt_token_' + Date.now()
-      
-      setUser(mockUser)
-      setToken(mockToken)
-      localStorage.setItem('glimmershop_token', mockToken)
-      setLoading(false)
-      
-      return { success: true }
-    } catch (error) {
-      setLoading(false)
-      return { 
-        success: false, 
-        error: error.response?.data?.message || 'Login failed' 
-      }
-    }
-  }
-
+  // 🔵 Register new user
   const register = async (userData) => {
     try {
-      setLoading(true)
-      // This would be an API call to register
-      // const response = await api.post('/auth/register', userData)
-      
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1500))
-      
-      const mockUser = { 
-        id: 1, 
-        name: userData.name,
-        email: userData.email 
-      }
-      const mockToken = 'mock_jwt_token_' + Date.now()
-      
-      setUser(mockUser)
-      setToken(mockToken)
-      localStorage.setItem('glimmershop_token', mockToken)
-      setLoading(false)
-      
-      return { success: true }
-    } catch (error) {
-      setLoading(false)
-      return { 
-        success: false, 
-        error: error.response?.data?.message || 'Registration failed' 
-      }
-    }
-  }
+      setLoading(true);
+      const { data } = await axios.post(`${API_URL}/register`, userData);
 
-  const logout = () => {
-    setUser(null)
-    setToken(null)
-    localStorage.removeItem('glimmershop_token')
-  }
+      if (data.user && data.tokens?.accessToken) {
+        const accessToken = data.tokens.accessToken;
+
+        setUser(data.user);
+        setToken(accessToken);
+        localStorage.setItem("glimmershop_token", accessToken);
+
+        return { success: true };
+      }
+
+      return { success: false, error: "Registration failed" };
+    } catch (error) {
+      return {
+        success: false,
+        error: error.response?.data?.message || "Registration failed",
+      };
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // 🔵 Login existing user
+  const login = async (credentials, rememberMe = false) => {
+    try {
+      setLoading(true);
+      const { data } = await axios.post(`${API_URL}/login`, credentials);
+
+      if (data.user && data.tokens?.accessToken) {
+        const accessToken = data.tokens.accessToken;
+
+        setUser(data.user);
+        setToken(accessToken);
+
+        if (rememberMe) {
+          localStorage.setItem("glimmershop_token", accessToken);
+          sessionStorage.removeItem("glimmershop_token");
+        } else {
+          sessionStorage.setItem("glimmershop_token", accessToken);
+          localStorage.removeItem("glimmershop_token");
+        }
+
+        return { success: true };
+      }
+
+      return { success: false, error: "Login failed: no user returned" };
+    } catch (error) {
+      return {
+        success: false,
+        error: error.response?.data?.message || "Login failed",
+      };
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // 🔶 Verify stored token
+  const verifyToken = async (currentToken) => {
+    try {
+      const { data } = await axios.get(`${API_URL}/verify`, {
+        headers: { Authorization: `Bearer ${currentToken}` },
+      });
+
+      if (data.user) setUser(data.user);
+      else logout();
+    } catch {
+      logout();
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // 🔴 Logout user
+  const logout = async () => {
+    try {
+      if (token) {
+        await axios.post(
+          `${API_URL}/logout`,
+          {},
+          { headers: { Authorization: `Bearer ${token}` } }
+        );
+      }
+    } catch (error) {
+      console.warn("Logout error:", error.message);
+    } finally {
+      setUser(null);
+      setToken(null);
+      localStorage.removeItem("glimmershop_token");
+      sessionStorage.removeItem("glimmershop_token");
+    }
+  };
 
   const value = {
     user,
     token,
-    login,
     register,
+    login,
     logout,
     loading,
-    isAuthenticated: !!user
-  }
+    isAuthenticated: !!user,
+  };
 
   return (
     <AuthContext.Provider value={value}>
-      {children}
+      {!loading && children}
     </AuthContext.Provider>
-  )
-}
+  );
+};
